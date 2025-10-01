@@ -1,0 +1,16 @@
+{
+  "male": [
+    "João", "Pedro", "Lucas", "Gabriel", "Rafael", "Daniel", "Matheus", "Felipe", "Bruno", "André",
+    "Carlos", "Diego", "Eduardo", "Fernando", "Gustavo", "Henrique", "Igor", "José", "Leonardo", "Marcelo",
+    "Nicolas", "Otávio", "Paulo", "Ricardo", "Samuel", "Thiago", "Victor", "William", "Alexandre", "Antonio",
+    "Bernardo", "Caio", "Davi", "Enzo", "Fabio", "Guilherme", "Hugo", "Ivan", "Julio", "Kevin",
+    "Leandro", "Miguel", "Nathan", "Oscar", "Patrick", "Rodrigo", "Sergio", "Tiago", "Vinicius", "Yuri"
+  ],
+  "female": [
+    "Ana", "Maria", "Beatriz", "Carla", "Daniela", "Eduarda", "Fernanda", "Gabriela", "Helena", "Isabella",
+    "Julia", "Kamila", "Larissa", "Mariana", "Natalia", "Olivia", "Patricia", "Rafaela", "Sofia", "Tatiana",
+    "Valentina", "Yasmin", "Amanda", "Bruna", "Carolina", "Debora", "Elisa", "Fabiana", "Giovanna", "Heloisa",
+    "Ingrid", "Jaqueline", "Karina", "Leticia", "Monica", "Nicole", "Paula", "Raquel", "Sabrina", "Thais",
+    "Vanessa", "Vitoria", "Alice", "Bianca", "Camila", "Diana", "Emilia", "Flavia", "Graziela", "Isadora"
+  ]
+}

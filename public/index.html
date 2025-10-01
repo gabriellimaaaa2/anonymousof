@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous - Mensagens Anônimas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 40px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+        }
+
+        .counter {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .counter-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .message-content {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .message-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .hint-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hint-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .hint-info {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .hint-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-text {
+            margin-bottom: 20px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .share-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .share-url {
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+            margin-bottom: 15px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Anonymous</div>
+            <div class="subtitle">Receba mensagens anônimas</div>
+        </div>
+
+        <!-- Página Pública do Link -->
+        <div id="publicPage" class="hidden">
+            <div class="card">
+                <div class="text-center mb-10">
+                    <h2 id="publicName">Carregando...</h2>
+                    <div class="counter">
+                        <span class="counter-number" id="messageCount">0</span>
+                        <span class="counter-label">mensagens recebidas</span>
+                    </div>
+                </div>
+
+                <form id="sendMessageForm">
+                    <div class="form-group">
+                        <label for="messageContent">Sua mensagem anônima:</label>
+                        <textarea id="messageContent" placeholder="Digite sua mensagem aqui..." maxlength="500" required></textarea>
+                        <small style="color: #666;">Máximo 500 caracteres</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="sendBtnText">Enviar Mensagem Anônima</span>
+                        <span id="sendBtnLoading" class="loading hidden"></span>
+                    </button>
+                </form>
+
+                <div class="share-section">
+                    <p><strong>Compartilhe seu link:</strong></p>
+                    <div class="share-url" id="shareUrl">https://anonymous.app/u/exemplo</div>
+                    <button class="btn btn-secondary" onclick="copyToClipboard()">Copiar Link</button>
+                </div>
+
+                <div class="text-center mt-20">
+                    <button class="btn btn-secondary" onclick="showAuthTabs()">Criar Minha Conta</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Autenticação -->
+        <div id="authPage">
+            <div class="card">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('login')">Entrar</div>
+                    <div class="tab" onclick="switchTab('register')">Cadastrar</div>
+                </div>
+
+                <!-- Login -->
+                <div id="loginTab" class="tab-content active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email:</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Senha:</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span id="loginBtnText">Entrar</span>
+                            <span id="loginBtnLoading" class="loading hidden"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Registro -->
+                <div id="registerTab" class="tab-content">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Nome Público:</label>
+                            <input type="text" id="registerName" placeholder="Como você quer aparecer" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email:</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Senha:</label>
+                            <input type="password" id="registerPassword" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span id="registerBtnText">Criar Conta</span>
+                            <span id="registerBtnLoading" class="loading hidden"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboardPage" class="hidden">
+            <div class="card">
+                <div class="text-center mb-10">
+                    <h2>Meu Dashboard</h2>
+                    <div class="counter">
+                        <span class="counter-number" id="dashboardMessageCount">0</span>
+                        <span class="counter-label">mensagens recebidas</span>
+                    </div>
+                </div>
+
+                <div class="share-section">
+                    <p><strong>Seu link personalizado:</strong></p>
+                    <div class="share-url" id="dashboardShareUrl">https://anonymous.app/u/exemplo</div>
+                    <button class="btn btn-secondary" onclick="copyDashboardUrl()">Copiar Link</button>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <button class="btn btn-danger" onclick="logout()">Sair</button>
+                </div>
+            </div>
+
+            <div id="messagesContainer">
+                <!-- Mensagens serão carregadas aqui -->
+            </div>
+        </div>
+
+        <!-- Modal de Compra de Pistas -->
+        <div id="hintModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-title">Desbloquear Pistas</div>
+                <div class="modal-text">Pistas geradas automaticamente sobre quem pode ter enviado esta mensagem.</div>
+                <div class="disclaimer">Pistas são estimativas geradas automaticamente e não garantem identificação.</div>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" onclick="closeHintModal()">Cancelar</button>
+                    <button class="btn btn-success" onclick="purchaseHint()">Pagar R$ 5,00</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alertas -->
+        <div id="alertContainer"></div>
+    </div>
+
+    <script>
+        // Configuração da API
+        const API_BASE = window.location.origin + '/api';
+        let currentUser = null;
+        let currentMessageId = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            setupEventListeners();
+            
+            // Verificar se é uma página pública
+            const path = window.location.pathname;
+            if (path.startsWith('/u/')) {
+                const slug = path.split('/u/')[1];
+                if (slug) {
+                    loadPublicPage(slug);
+                }
+            }
+        });
+
+        // Event Listeners
+        function setupEventListeners() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('sendMessageForm').addEventListener('submit', handleSendMessage);
+        }
+
+        // Autenticação
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                fetch(`${API_BASE}/auth/verify`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.user) {
+                        currentUser = data.user;
+                        showDashboard();
+                    } else {
+                        localStorage.removeItem('token');
+                        showAuthPage();
+                    }
+                })
+                .catch(() => {
+                    localStorage.removeItem('token');
+                    showAuthPage();
+                });
+            } else {
+                showAuthPage();
+            }
+        }
+
+        // Login
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            setLoading('login', true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    currentUser = data.user;
+                    showAlert('Login realizado com sucesso!', 'success');
+                    showDashboard();
+                } else {
+                    showAlert(data.error || 'Erro ao fazer login', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro de conexão', 'error');
+            } finally {
+                setLoading('login', false);
+            }
+        }
+
+        // Registro
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const publicName = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            setLoading('register', true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ publicName, email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem('token', data.token);
+                    currentUser = data.user;
+                    showAlert('Conta criada com sucesso!', 'success');
+                    showDashboard();
+                } else {
+                    showAlert(data.error || 'Erro ao criar conta', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro de conexão', 'error');
+            } finally {
+                setLoading('register', false);
+            }
+        }
+
+        // Enviar mensagem
+        async function handleSendMessage(e) {
+            e.preventDefault();
+            
+            const content = document.getElementById('messageContent').value;
+            const slug = window.location.pathname.split('/u/')[1];
+            
+            setLoading('send', true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/messages/send/${slug}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ content })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert('Mensagem enviada com sucesso!', 'success');
+                    document.getElementById('messageContent').value = '';
+                    // Atualizar contador
+                    const countElement = document.getElementById('messageCount');
+                    countElement.textContent = parseInt(countElement.textContent) + 1;
+                } else {
+                    showAlert(data.error || 'Erro ao enviar mensagem', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro de conexão', 'error');
+            } finally {
+                setLoading('send', false);
+            }
+        }
+
+        // Carregar página pública
+        async function loadPublicPage(slug) {
+            try {
+                const response = await fetch(`${API_BASE}/messages/user/${slug}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('publicName').textContent = data.publicName;
+                    document.getElementById('messageCount').textContent = data.messageCount;
+                    document.getElementById('shareUrl').textContent = `${window.location.origin}/u/${slug}`;
+                    
+                    showPublicPage();
+                } else {
+                    showAlert('Usuário não encontrado', 'error');
+                    showAuthPage();
+                }
+            } catch (error) {
+                showAlert('Erro ao carregar página', 'error');
+                showAuthPage();
+            }
+        }
+
+        // Dashboard
+        async function loadDashboard() {
+            if (!currentUser) return;
+            
+            try {
+                // Carregar estatísticas
+                const statsResponse = await fetch(`${API_BASE}/user_messages/stats/overview`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                
+                if (statsResponse.ok) {
+                    const stats = await statsResponse.json();
+                    document.getElementById('dashboardMessageCount').textContent = stats.totalMessages;
+                }
+                
+                // Carregar mensagens
+                const messagesResponse = await fetch(`${API_BASE}/user_messages`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                
+                if (messagesResponse.ok) {
+                    const data = await messagesResponse.json();
+                    renderMessages(data.messages);
+                }
+                
+                // Atualizar URL de compartilhamento
+                document.getElementById('dashboardShareUrl').textContent = `${window.location.origin}/u/${currentUser.slug}`;
+                
+            } catch (error) {
+                showAlert('Erro ao carregar dashboard', 'error');
+            }
+        }
+
+        // Renderizar mensagens
+        function renderMessages(messages) {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '';
+            
+            if (messages.length === 0) {
+                container.innerHTML = '<div class="card text-center"><p>Nenhuma mensagem ainda. Compartilhe seu link!</p></div>';
+                return;
+            }
+            
+            messages.forEach(message => {
+                const messageCard = document.createElement('div');
+                messageCard.className = 'message-card';
+                
+                const hasHint = message.hints && message.hints.length > 0;
+                const hint = hasHint ? message.hints[0] : null;
+                
+                messageCard.innerHTML = `
+                    <div class="message-content">${escapeHtml(message.content)}</div>
+                    <div class="message-meta">
+                        <span>${formatDate(message.created_at)}</span>
+                        ${hasHint ? 
+                            '<span style="color: #4caf50; font-weight: bold;">✓ Pistas desbloqueadas</span>' :
+                            `<button class="hint-btn" onclick="openHintModal('${message.id}')">🔍 Desbloquear pistas - R$ 5</button>`
+                        }
+                    </div>
+                    ${hasHint ? `
+                        <div class="hint-info">
+                            <div class="hint-item"><strong>Nome:</strong> <span>${hint.first_name}</span></div>
+                            <div class="hint-item"><strong>Local:</strong> <span>${hint.city}, ${hint.state}</span></div>
+                            <div class="hint-item"><strong>Sentimento:</strong> <span>${hint.sentiment}</span></div>
+                            <div class="hint-item"><strong>Probabilidade:</strong> <span>${hint.probability}%</span></div>
+                        </div>
+                    ` : ''}
+                `;
+                
+                container.appendChild(messageCard);
+            });
+        }
+
+        // Modal de pistas
+        function openHintModal(messageId) {
+            currentMessageId = messageId;
+            document.getElementById('hintModal').style.display = 'block';
+        }
+
+        function closeHintModal() {
+            document.getElementById('hintModal').style.display = 'none';
+            currentMessageId = null;
+        }
+
+        // Comprar pista
+        async function purchaseHint() {
+            if (!currentMessageId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/purchase/hint`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ messageId: currentMessageId })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Redirecionar para pagamento ou mostrar QR Code
+                    if (data.qrCode) {
+                        showPaymentModal(data);
+                    } else {
+                        showAlert('Erro ao processar pagamento', 'error');
+                    }
+                } else {
+                    showAlert(data.error || 'Erro ao processar compra', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro de conexão', 'error');
+            }
+            
+            closeHintModal();
+        }
+
+        // Navegação
+        function showAuthPage() {
+            hideAllPages();
+            document.getElementById('authPage').classList.remove('hidden');
+        }
+
+        function showPublicPage() {
+            hideAllPages();
+            document.getElementById('publicPage').classList.remove('hidden');
+        }
+
+        function showDashboard() {
+            hideAllPages();
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            loadDashboard();
+        }
+
+        function showAuthTabs() {
+            showAuthPage();
+        }
+
+        function hideAllPages() {
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('publicPage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.add('hidden');
+        }
+
+        // Tabs
+        function switchTab(tabName) {
+            // Remover active de todas as tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Ativar tab selecionada
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Utilitários
+        function setLoading(action, loading) {
+            const btnText = document.getElementById(action + 'BtnText');
+            const btnLoading = document.getElementById(action + 'BtnLoading');
+            
+            if (loading) {
+                btnText.classList.add('hidden');
+                btnLoading.classList.remove('hidden');
+            } else {
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            
+            container.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function copyToClipboard() {
+            const url = document.getElementById('shareUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                showAlert('Link copiado!', 'success');
+            });
+        }
+
+        function copyDashboardUrl() {
+            const url = document.getElementById('dashboardShareUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                showAlert('Link copiado!', 'success');
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            currentUser = null;
+            showAuthPage();
+            showAlert('Logout realizado com sucesso!', 'success');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('pt-BR') + ' às ' + date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('hintModal');
+            if (event.target === modal) {
+                closeHintModal();
+            }
+        }
+    </script>
+</body>
+</html>
